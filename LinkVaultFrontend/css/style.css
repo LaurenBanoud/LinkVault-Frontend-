@@ -1,0 +1,162 @@
+:root {
+  --lv-ink: #1b2430;
+  --lv-accent: #3d5a80;
+  --lv-accent-light: #98c1d9;
+  --lv-warm: #ee6c4d;
+  --lv-bg: #f7f7f5;
+  --lv-card: #ffffff;
+  --lv-border: #e3e2de;
+}
+
+body {
+  background-color: var(--lv-bg);
+  color: var(--lv-ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.lv-dark {
+  --lv-ink: #eef0f2;
+  --lv-bg: #14181d;
+  --lv-card: #1c2229;
+  --lv-border: #2c333c;
+  --lv-accent-light: #3d5a80;
+}
+
+main {
+  flex: 1;
+}
+
+.lv-brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.lv-brand .lv-brand-mark {
+  color: var(--lv-warm);
+}
+
+.navbar.lv-navbar {
+  background-color: var(--lv-ink);
+}
+
+body.lv-dark .navbar.lv-navbar {
+  background-color: #0e1116;
+  border-bottom: 1px solid var(--lv-border);
+}
+
+.lv-nav-link.active {
+  color: #fff !important;
+  font-weight: 600;
+  border-bottom: 2px solid var(--lv-warm);
+}
+
+.lv-card {
+  background-color: var(--lv-card);
+  border: 1px solid var(--lv-border);
+  border-radius: 0.6rem;
+}
+
+.lv-star {
+  cursor: pointer;
+  font-size: 1.15rem;
+  color: #c9a227;
+  border: none;
+  background: none;
+  line-height: 1;
+}
+
+.lv-star.lv-off {
+  color: #b6b6b0;
+}
+
+.lv-pin {
+  cursor: pointer;
+  font-size: 1.05rem;
+  border: none;
+  background: none;
+  line-height: 1;
+}
+
+.lv-archive-toggle {
+  cursor: pointer;
+}
+
+.lv-empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #8b8b85;
+}
+
+.lv-empty-state .lv-empty-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.lv-truncate {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.lv-skeleton-row td {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.lv-skeleton-bar {
+  height: 0.85rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--lv-border) 25%, #f0f0ee 37%, var(--lv-border) 63%);
+  background-size: 400% 100%;
+  animation: lv-shimmer 1.4s ease infinite;
+}
+
+@keyframes lv-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+.lv-auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--lv-ink) 0%, var(--lv-accent) 100%);
+}
+
+.lv-auth-card {
+  max-width: 420px;
+  width: 100%;
+}
+
+.lv-toast-stack {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1080;
+  max-width: 360px;
+}
+
+table.lv-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #767670;
+  border-bottom-width: 1px;
+}
+
+.lv-filter-bar {
+  background-color: var(--lv-card);
+  border: 1px solid var(--lv-border);
+  border-radius: 0.6rem;
+}
+
+@media (max-width: 576px) {
+  .lv-truncate { max-width: 160px; }
+}

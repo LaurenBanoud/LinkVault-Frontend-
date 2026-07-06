@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LinkVault</title>
+  <script src="js/auth.js"></script>
+  <script>
+    // Convenience entry point — the assignment's real starting page is
+    // login.html, but this makes opening index.html also do the right
+    // thing (send you to the app if you're already logged in, or to
+    // login if you're not).
+    location.href = lvIsLoggedIn() ? "bookmarks.html" : "login.html";
+  </script>
+</head>
+<body></body>
+</html>

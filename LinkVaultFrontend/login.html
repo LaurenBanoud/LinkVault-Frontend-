@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkVault — Sign in</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="lv-auth-wrapper">
+    <div class="lv-auth-card w-100 px-3">
+      <div class="text-center mb-4">
+        <span class="fs-2">🔗</span>
+        <h1 class="h3 text-white lv-brand mt-2">LinkVault</h1>
+        <p class="text-white-50 small">Your bookmarks and notes, organized.</p>
+      </div>
+
+      <div class="card lv-card shadow-lg">
+        <div class="card-body p-4">
+
+          <ul class="nav nav-tabs mb-3" id="lvAuthTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="lv-tab-login-btn" data-bs-toggle="tab" data-bs-target="#lv-tab-login" type="button" role="tab">Log in</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="lv-tab-register-btn" data-bs-toggle="tab" data-bs-target="#lv-tab-register" type="button" role="tab">Register</button>
+            </li>
+          </ul>
+
+          <div id="alert-container"></div>
+
+          <div class="tab-content" id="lvAuthTabContent">
+
+            <!-- LOGIN -->
+            <div class="tab-pane fade show active" id="lv-tab-login" role="tabpanel">
+              <form id="lv-login-form" novalidate>
+                <div class="mb-3">
+                  <label for="login-email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="login-email" required autocomplete="username" />
+                  <div class="invalid-feedback">Enter a valid email address.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="login-password" class="form-label">Password</label>
+                  <input type="password" class="form-control" id="login-password" required minlength="6" autocomplete="current-password" />
+                  <div class="invalid-feedback">Enter your password.</div>
+                </div>
+                <button type="submit" class="btn btn-dark w-100" id="lv-login-submit">
+                  <span class="lv-btn-text">Log in</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- REGISTER -->
+            <div class="tab-pane fade" id="lv-tab-register" role="tabpanel">
+              <form id="lv-register-form" novalidate>
+                <div class="mb-3">
+                  <label for="register-name" class="form-label">Full name</label>
+                  <input type="text" class="form-control" id="register-name" required autocomplete="name" />
+                  <div class="invalid-feedback">Tell us your name.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="register-email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="register-email" required autocomplete="username" />
+                  <div class="invalid-feedback">Enter a valid email address.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="register-password" class="form-label">Password</label>
+                  <input type="password" class="form-control" id="register-password" required minlength="6" autocomplete="new-password" />
+                  <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                </div>
+                <button type="submit" class="btn btn-dark w-100" id="lv-register-submit">
+                  <span class="lv-btn-text">Create account</span>
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

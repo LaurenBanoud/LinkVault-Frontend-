@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkVault — Bookmark details</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="lv-navbar-root"></div>
+
+  <main class="container pb-5">
+    <a href="bookmarks.html" class="btn btn-sm btn-link ps-0 mb-2">&larr; Back to bookmarks</a>
+
+    <div id="alert-container"></div>
+
+    <div id="lv-bookmark-detail-loading" class="lv-card p-4 mb-4">
+      <div class="lv-skeleton-bar mb-2" style="width: 40%; height: 1.4rem;"></div>
+      <div class="lv-skeleton-bar mb-2" style="width: 60%;"></div>
+      <div class="lv-skeleton-bar" style="width: 30%;"></div>
+    </div>
+
+    <div id="lv-bookmark-detail" class="lv-card p-4 mb-4 d-none">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+        <div>
+          <h1 class="h4 mb-1" id="lv-detail-title"></h1>
+          <a id="lv-detail-url" href="#" target="_blank" rel="noopener" class="d-block mb-2"></a>
+          <div class="d-flex gap-2 flex-wrap">
+            <span class="badge text-bg-light border" id="lv-detail-category"></span>
+            <span class="badge text-bg-light border" id="lv-detail-favorite"></span>
+            <span class="badge text-bg-light border" id="lv-detail-archived"></span>
+            <span class="badge text-bg-light border" id="lv-detail-date"></span>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="lv-star" id="lv-detail-favorite-toggle" title="Toggle favorite"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h5 mb-0">Notes on this bookmark</h2>
+    </div>
+
+    <form id="lv-add-note-form" class="lv-card p-3 mb-3">
+      <label for="new-note-content" class="form-label small text-muted">Add a note</label>
+      <div class="input-group">
+        <textarea class="form-control" id="new-note-content" rows="2" required placeholder="Write a quick note about this bookmark…"></textarea>
+      </div>
+      <div class="text-end mt-2">
+        <button type="submit" class="btn btn-dark btn-sm" id="lv-add-note-btn">
+          <span class="lv-btn-text">Add note</span>
+        </button>
+      </div>
+    </form>
+
+    <div id="lv-notes-list"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/bookmark.js"></script>
+</body>
+</html>
